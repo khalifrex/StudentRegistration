@@ -1,0 +1,62 @@
+@model StudentRegistration.Client.Models.StudentViewModel
+
+@{
+    ViewData["Title"] = "Update Student Status";
+}
+
+<h2>Update Status - @Model.FullName</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5>Current Student Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Student ID:</strong> @Model.StudentId</p>
+                <p><strong>Full Name:</strong> @Model.FullName</p>
+                @if (Model.Department != null)
+                {
+                    <p><strong>Department:</strong> <span class="badge bg-info">@Model.Department.DepartmentName</span></p>
+                }
+                <p><strong>Email:</strong> @Model.Email</p>
+                <p><strong>Current Status:</strong> 
+                    @{
+                        var currentStatusClass = Model.Status switch
+                        {
+                            "Active" => "bg-success",
+                            "Inactive" => "bg-secondary", 
+                            "Graduated" => "bg-primary",
+                            "Suspended" => "bg-danger",
+                            _ => "bg-secondary"
+                        };
+                    }
+                    <span class="badge @currentStatusClass">@Model.Status</span>
+                </p>
+            </div>
+        </div>
+
+        <form asp-action="UpdateStatus" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            
+            <div class="form-group mb-3">
+                <label for="status" class="control-label">New Status</label>
+                <select name="status" class="form-control" asp-items="ViewBag.Statuses" required>
+                    <option value="">-- Select Status --</option>
+                </select>
+                <small class="form-text text-muted">
+                    <strong>Status Meanings:</strong><br />
+                    <span class="badge bg-success">Active</span> - Currently enrolled<br />
+                    <span class="badge bg-secondary">Inactive</span> - Temporarily not enrolled<br />
+                    <span class="badge bg-primary">Graduated</span> - Completed studies<br />
+                    <span class="badge bg-danger">Suspended</span> - Enrollment suspended
+                </small>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-warning">Update Status</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

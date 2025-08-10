@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Student Registration System</h1>
+    <p class="lead">Manage students and departments with ease</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-user-graduate fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Student Management</h5>
+                <p class="card-text">Register new students, update their information, manage enrollment status, and organize students by departments.</p>
+                <div class="mt-auto">
+                    <a asp-controller="Student" asp-action="Index" class="btn btn-primary me-2">
+                        <i class="fas fa-list"></i> View Students
+                    </a>
+                    <a asp-controller="Student" asp-action="Create" class="btn btn-outline-primary">
+                        <i class="fas fa-plus"></i> Add Student
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-building fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Department Management</h5>
+                <p class="card-text">Create and manage academic departments. Organize students into different departments and track enrollment numbers.</p>
+                <div class="mt-auto">
+                    <a asp-controller="Department" asp-action="Index" class="btn btn-success me-2">
+                        <i class="fas fa-list"></i> View Departments
+                    </a>
+                    <a asp-controller="Department" asp-action="Create" class="btn btn-outline-success">
+                        <i class="fas fa-plus"></i> Add Department
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle"></i> Quick Start Guide</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6><i class="fas fa-building"></i> Step 1: Create Departments</h6>
+                        <p class="small">Start by creating academic departments to organize your students (e.g., Computer Science, Business Administration, Engineering).</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><i class="fas fa-user-graduate"></i> Step 2: Register Students</h6>
+                        <p class="small">Add students to your system with their personal information and assign them to the appropriate departments.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><i class="fas fa-chart-line"></i> Step 3: Manage Records</h6>
+                        <p class="small">Keep track of student enrollment status, update information, and manage your student database.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

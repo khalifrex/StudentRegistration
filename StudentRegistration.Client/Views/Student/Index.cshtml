@@ -1,0 +1,134 @@
+@model IEnumerable<StudentRegistration.Client.Models.StudentViewModel>
+
+@{
+    ViewData["Title"] = "Student List";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@ViewData["Title"]</h2>
+    <div>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="fas fa-plus"></i> Add New Student
+        </a>
+        <a asp-controller="Department" asp-action="Index" class="btn btn-info">
+            <i class="fas fa-building"></i> Manage Departments
+        </a>
+    </div>
+</div>
+
+<!-- Search Form -->
+<div class="row mb-3">
+    <div class="col-md-6">
+        <form asp-action="Search" method="get" class="d-flex">
+            <input type="text" name="searchTerm" class="form-control" placeholder="Search students by name, ID, or email..." value="@ViewBag.SearchTerm" />
+            <button type="submit" class="btn btn-outline-primary ms-2">
+                <i class="fas fa-search"></i> Search
+            </button>
+            @if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+            {
+                <a asp-action="Index" class="btn btn-outline-secondary ms-2">Clear</a>
+            }
+        </form>
+    </div>
+</div>
+
+@if (TempData["successMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["successMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["errorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["errorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        @if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+        {
+            <h5>No students found for "@ViewBag.SearchTerm"</h5>
+            <p>Try a different search term or <a asp-action="Index">view all students</a>.</p>
+        }
+        else
+        {
+            <h5>No students registered yet.</h5>
+            <p>Register your first student to get started.</p>
+        }
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Age</th>
+                    <th>Status</th>
+                    <th>Enrolled</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var student in Model)
+            {
+                <tr>
+                    <td>@student.StudentId</td>
+                    <td>@student.FullName</td>
+                    <td>
+                        @if (student.Department != null)
+                        {
+                            <span class="badge bg-info">@student.Department.DepartmentName</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">No Department</span>
+                        }
+                    </td>
+                    <td>@student.Email</td>
+                    <td>@(student.PhoneNumber ?? "N/A")</td>
+                    <td>@student.Age</td>
+                    <td>
+                        @{
+                            var statusClass = student.Status switch
+                            {
+                                "Active" => "bg-success",
+                                "Inactive" => "bg-secondary",
+                                "Graduated" => "bg-primary",
+                                "Suspended" => "bg-danger",
+                                _ => "bg-secondary"
+                            };
+                        }
+                        <span class="badge @statusClass">@student.Status</span>
+                    </td>
+                    <td>@student.CreatedAt.ToString("MMM dd, yyyy")</td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-sm btn-primary" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a asp-action="UpdateStatus" asp-route-id="@student.Id" class="btn btn-sm btn-warning" title="Update Status">
+                                <i class="fas fa-user-edit"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@student.Id" class="btn btn-sm btn-danger" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
